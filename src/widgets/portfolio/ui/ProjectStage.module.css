@@ -1,0 +1,295 @@
+.picture,
+.light {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.picture {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.light {
+  background: linear-gradient(
+    180deg,
+    rgb(5 4 5 / 42%),
+    transparent 26%,
+    transparent 62%,
+    rgb(5 4 5 / 70%)
+  );
+}
+
+/* Two feathered gradients shade only the perimeter of the original frame. */
+.light::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgb(5 4 5 / 52%);
+  mask-image:
+    linear-gradient(
+      90deg,
+      black 8%,
+      rgb(0 0 0 / 92%) 17%,
+      transparent 42%,
+      transparent 58%,
+      rgb(0 0 0 / 92%) 83%,
+      black 92%
+    ),
+    linear-gradient(180deg, black, transparent 30%, transparent 68%, black);
+}
+
+@media (orientation: portrait) {
+  .light::before {
+    mask-image: radial-gradient(ellipse 75% 56% at 50% 30%, transparent 28%, black);
+  }
+}
+
+.frame {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  text-shadow: 0 2px 16px rgb(3 3 4 / 36%);
+}
+
+.frame[aria-hidden='false'],
+.frame[data-outgoing='true'] {
+  visibility: visible;
+}
+
+.frame[data-outgoing='true'] {
+  pointer-events: none;
+}
+
+.media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.frame[aria-hidden='false'] .media {
+  z-index: 1;
+}
+
+/* The light reaches the middle of the incoming shot before the perimeter. */
+@property --exposure {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 100%;
+}
+
+.frame[data-entering='true'] .media {
+  mask-image: radial-gradient(
+    ellipse at 50% 46%,
+    black var(--exposure),
+    transparent calc(var(--exposure) + 128%)
+  );
+  animation: expose 840ms ease-in-out;
+}
+
+@keyframes expose {
+  from {
+    --exposure: -88%;
+  }
+
+  to {
+    --exposure: 100%;
+  }
+}
+
+.caption {
+  --type-size: clamp(72px, min(8vw, 18dvh), 248px);
+  --label-gap: 8px;
+
+  position: relative;
+  z-index: 2;
+  width: 84%;
+  transform: translateY(-6%);
+  font-size: var(--type-size);
+}
+
+.frame[data-long='true'] .caption {
+  --type-size: min(6vw, 15dvh, 200px);
+}
+
+.title,
+.meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  white-space: nowrap;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: inherit;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.title em {
+  margin-left: -0.08em;
+  font-style: normal;
+}
+
+/* Align the visible ink with the labels, including curved and diagonal capitals. */
+.title[data-initial='G'] em {
+  margin-left: -0.04em;
+}
+
+.title[data-initial='A'] em {
+  margin-left: 0;
+}
+
+.title span {
+  margin-right: -0.02em;
+}
+
+.title[data-final='K'] span {
+  margin-right: 0.03em;
+}
+
+.title[data-final='Y'] span {
+  margin-right: 0.015em;
+}
+
+.meta {
+  position: absolute;
+  top: calc(100% + var(--label-gap));
+  inset-inline: 0;
+  font-size: var(--control-size);
+  font-weight: 500;
+  letter-spacing: 1px;
+  line-height: 1;
+}
+
+.category {
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.details {
+  display: flex;
+  position: relative;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 16px 24px;
+  margin: -16px -24px;
+  min-height: 52px;
+  transition: color 280ms var(--ease-out);
+}
+
+.details::after {
+  content: '';
+  position: absolute;
+  bottom: 10px;
+  inset-inline: 24px;
+  background: currentcolor;
+  height: 1px;
+  transform-origin: right;
+  transform: scaleX(0);
+  transition: transform 400ms var(--ease-curtain);
+}
+
+.details:hover,
+a:focus-visible .details {
+  color: #ffbea4;
+}
+
+.details:hover::after,
+a:focus-visible .details::after {
+  transform: scaleX(1);
+}
+
+@media (width >= 1800px) {
+  .category {
+    font-size: 15px;
+  }
+
+  .caption {
+    --label-gap: 12px;
+  }
+}
+
+@media (width <= 1000px) {
+  .category {
+    font-size: 11px;
+    letter-spacing: 2px;
+  }
+}
+
+@media (width <= 760px), (orientation: portrait) {
+  .caption {
+    --type-size: min(12vw, 10dvh, (100vw - 64px) / 7);
+
+    position: absolute;
+    top: 60%;
+    transform: translateY(-50%);
+    width: max-content;
+  }
+
+  .title {
+    gap: 0.24em;
+  }
+
+  .frame[data-long='true'] .caption {
+    --type-size: min(9.5vw, 9dvh, (100vw - 64px) / 8.5);
+  }
+}
+
+@media (width <= 380px) {
+  .category {
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+}
+
+@media (height <= 680px) and (orientation: portrait) {
+  .caption {
+    top: 55%;
+  }
+}
+
+@media (height <= 600px) and (orientation: landscape) {
+  .caption {
+    --type-size: min(8vw, 19dvh);
+    --label-gap: 12px;
+
+    position: relative;
+    top: auto;
+    transform: translateY(-8%);
+    width: 84%;
+  }
+
+  .frame[data-long='true'] .caption {
+    --type-size: min(6vw, 16dvh);
+  }
+
+  .category {
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+}
+
+@supports (font-size: round(nearest, 9vw, 4px)) {
+  .caption {
+    font-size: round(nearest, var(--type-size), 4px);
+  }
+
+  @media (orientation: portrait) {
+    .caption {
+      font-size: round(down, var(--type-size), 2px);
+    }
+  }
+}

@@ -1,0 +1,40 @@
+:root {
+  --paper: #fffaf0;
+  --ink: #131211;
+  --muted: #605d59;
+  --line: #cecac1;
+  --accent: #554f49;
+  --gutter: 48px;
+  --header-inset: 24px;
+  --bottom-inset: 32px;
+  --base-size: 18px;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-curtain: cubic-bezier(0.22, 1, 0.36, 1);
+  --screen-height: 100dvh;
+}
+
+@media (width >= 1800px) {
+  :root {
+    --gutter: 64px;
+    --header-inset: 32px;
+    --bottom-inset: 48px;
+    --base-size: 20px;
+  }
+}
+
+@media (width <= 1100px) {
+  :root {
+    --gutter: 32px;
+    --header-inset: 20px;
+    --bottom-inset: 24px;
+    --base-size: 16px;
+  }
+}
+
+@media (width <= 760px), (height <= 480px) {
+  :root {
+    --gutter: 20px;
+    --header-inset: max(12px, env(safe-area-inset-top));
+    --bottom-inset: max(16px, env(safe-area-inset-bottom));
+  }
+}

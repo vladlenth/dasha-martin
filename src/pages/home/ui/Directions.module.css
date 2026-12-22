@@ -1,0 +1,120 @@
+.directions {
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1px solid var(--line);
+}
+
+.directions details {
+  border-top: 1px solid var(--line);
+}
+
+.directions summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 60px;
+  gap: 16px;
+  list-style: none;
+  font-size: 20px;
+  transition:
+    color 320ms,
+    background-color 320ms;
+}
+
+.directions summary::-webkit-details-marker {
+  display: none;
+}
+
+.directions summary > span:first-child {
+  transition: transform 480ms var(--ease-curtain);
+}
+
+.directions summary:is(:hover, :focus-visible) {
+  color: #843e34;
+  background: rgb(128 80 70 / 5%);
+}
+
+.directions summary:is(:hover, :focus-visible) > span:first-child {
+  transform: translateX(8px);
+}
+
+.toggle {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  position: relative;
+  transition: transform 460ms var(--ease-curtain);
+}
+
+.toggle::before,
+.toggle::after {
+  content: '';
+  position: absolute;
+  width: 18px;
+  height: 1px;
+  background: currentcolor;
+  transition: transform 500ms var(--ease-curtain);
+}
+
+.toggle::after {
+  transform: rotate(90deg);
+}
+
+.directions summary:is(:hover, :focus-visible) .toggle {
+  transform: translateX(-8px);
+}
+
+.directions details[open] .toggle::before {
+  transform: rotate(135deg);
+}
+
+.directions details[open] .toggle::after {
+  transform: rotate(225deg);
+}
+
+.directions p {
+  padding: 0 32px 20px 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #464543;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .directions details::details-content {
+    interpolate-size: allow-keywords;
+    height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition:
+      height 400ms var(--ease-curtain),
+      opacity 280ms ease,
+      content-visibility 400ms allow-discrete;
+  }
+
+  .directions details[open]::details-content {
+    height: auto;
+    opacity: 1;
+  }
+}
+
+@media (height <= 820px), (width <= 760px) {
+  .directions summary {
+    min-height: 52px;
+    font-size: 18px;
+    gap: 8px;
+  }
+}
+
+@media (width < 420px) {
+  .directions summary {
+    min-height: 56px;
+    font-size: 16px;
+  }
+
+  .directions p {
+    padding-right: 8px;
+  }
+}

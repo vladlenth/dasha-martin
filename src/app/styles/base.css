@@ -1,0 +1,70 @@
+@import 'tailwindcss' source('../../');
+@import './tokens.css';
+@import './fonts.css';
+
+@theme {
+  --font-sans: 'Inter Tight Variable', sans-serif;
+  --font-display: var(--font-sans);
+  --spacing: 4px;
+  --radius-full: 100vw;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --spacing-gutter: var(--gutter);
+  --spacing-header: var(--header-inset);
+  --spacing-stage: var(--screen-height);
+  --spacing-inset: var(--inset);
+}
+
+@layer base {
+  html {
+    color: var(--paper);
+    background-color: var(--ink);
+    font-size: 16px;
+    line-height: 1.4;
+    font-synthesis: none;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+
+  body {
+    font-size: var(--base-size);
+  }
+
+  h1,
+  h2,
+  h3 {
+    line-height: 1;
+    text-wrap: balance;
+  }
+
+  button,
+  summary {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid currentcolor;
+    outline-offset: 4px;
+  }
+
+  ::selection {
+    color: white;
+    background-color: var(--accent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}

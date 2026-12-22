@@ -1,0 +1,152 @@
+.dialog {
+  --inset: 48px;
+
+  margin: auto;
+  width: min(680px, 100% - 48px);
+  max-width: none;
+  max-height: calc(100dvh - 64px);
+  padding: 0;
+  border: 0;
+  color: var(--ink);
+  background: var(--paper);
+  overflow: hidden;
+}
+
+.dialog[data-wide='true'] {
+  width: min(1120px, 100% - 48px);
+}
+
+.dialog[data-paper='true'] {
+  width: min(720px, 100% - 48px);
+  background: white;
+}
+
+.dialog::backdrop {
+  backdrop-filter: blur(8px);
+  transition: opacity 360ms var(--ease-out);
+  background: rgb(10 10 10 / 75%);
+}
+
+.dialog[open] {
+  transition:
+    opacity 360ms var(--ease-out),
+    transform 480ms var(--ease-curtain);
+}
+
+@starting-style {
+  .dialog[open] {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  .dialog::backdrop {
+    opacity: 0;
+  }
+}
+
+.dialog[data-closing],
+.dialog[data-closing]::backdrop {
+  transition: opacity 240ms ease-out;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  max-height: inherit;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.content > * {
+  flex: none;
+}
+
+.close {
+  position: absolute;
+  z-index: 1;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 48px;
+  height: 48px;
+  color: var(--ink);
+  background: var(--paper);
+  border-radius: 50%;
+  transition:
+    color 200ms,
+    background-color 200ms;
+}
+
+.dialog[data-paper='true'] .close {
+  background: rgb(255 255 255 / 84%);
+}
+
+.close span {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.close span::before,
+.close span::after {
+  content: '';
+  position: absolute;
+  background: currentcolor;
+  width: 24px;
+  height: 1px;
+  transition: transform 520ms var(--ease-curtain);
+}
+
+.close span::before {
+  transform: rotate(45deg);
+}
+
+.close span::after {
+  transform: rotate(-45deg);
+}
+
+.close:is(:hover, :focus-visible) span::before {
+  transform: rotate(135deg) scaleX(0.84);
+}
+
+.close:is(:hover, :focus-visible) span::after {
+  transform: rotate(45deg) scaleX(0.84);
+}
+
+.dialog .close:is(:hover, :focus-visible),
+.dialog[data-paper='true'] .close:is(:hover, :focus-visible) {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+@media (width <= 760px) {
+  .dialog {
+    --inset: 24px;
+
+    max-height: calc(100dvh - 32px);
+  }
+
+  .dialog,
+  .dialog[data-wide='true'],
+  .dialog[data-paper='true'] {
+    width: calc(100% - 32px);
+  }
+
+  .close {
+    top: 8px;
+    right: 8px;
+    width: 44px;
+    height: 44px;
+  }
+}
+
+.content h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.12;
+}

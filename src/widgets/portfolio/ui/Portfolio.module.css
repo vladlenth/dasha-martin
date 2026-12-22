@@ -1,0 +1,238 @@
+.portfolio {
+  --control-size: 13px;
+  --control-muted: rgb(255 250 240 / 72%);
+}
+
+.viewportLink {
+  isolation: isolate;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-x pinch-zoom;
+}
+
+.viewportLink:focus-visible {
+  outline: none;
+}
+
+.footer {
+  position: absolute;
+  inset: auto var(--gutter) var(--bottom-inset);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  pointer-events: none;
+  font-size: var(--control-size);
+  line-height: 1.25;
+  letter-spacing: 1px;
+  font-weight: 500;
+}
+
+.footer > * {
+  pointer-events: auto;
+}
+
+.footer button {
+  position: relative;
+  color: var(--control-muted);
+  transition: color 260ms;
+  display: flex;
+  align-items: center;
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-bottom: 12px;
+}
+
+.clock {
+  font-family: ui-monospace, monospace;
+  display: flex;
+  align-items: center;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 1px;
+  font-weight: 400;
+  color: var(--control-muted);
+  gap: 20px;
+}
+
+.modes {
+  display: flex;
+  align-items: center;
+}
+
+.modes button {
+  min-height: 48px;
+  padding-inline: 16px;
+  color: rgb(255 250 240 / 60%);
+}
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+}
+
+.steps button {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: max(40px, var(--gutter));
+  height: 36px;
+}
+
+.footer button:is(:hover, :focus-visible, [aria-pressed='true']) {
+  color: var(--paper);
+}
+
+.steps button::after,
+.steps button::before {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  transition:
+    transform 440ms var(--ease-curtain),
+    opacity 360ms;
+}
+
+.steps button::after {
+  width: 6px;
+  height: 6px;
+  background: var(--paper);
+  opacity: 0.48;
+}
+
+.steps button::before {
+  width: 20px;
+  height: 20px;
+  border: 1px solid rgb(255 250 240 / 72%);
+  transform: scale(0.4);
+  opacity: 0;
+}
+
+.modes button:first-child {
+  margin-left: -16px;
+}
+
+.modes button + button::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  height: 16px;
+  width: 1px;
+  background: rgb(255 250 240 / 40%);
+}
+
+.steps button:is(:hover, :focus-visible, [aria-current='true'])::after {
+  opacity: 1;
+}
+
+.steps button:is(:hover, :focus-visible)::before {
+  transform: scale(0.8);
+  opacity: 0.65;
+}
+
+.steps button[aria-current='true']::before {
+  transform: scale(1);
+  opacity: 1;
+}
+
+@media (width >= 1800px) {
+  .portfolio {
+    --control-size: 14px;
+  }
+
+  .steps button {
+    height: 44px;
+  }
+}
+
+@media (width <= 1000px) {
+  .portfolio {
+    --control-size: 12px;
+  }
+}
+
+@media (width <= 760px), (orientation: portrait) {
+  .steps button {
+    width: 32px;
+    height: 32px;
+  }
+
+  .steps button::after {
+    width: 4px;
+    height: 4px;
+  }
+
+  .steps button::before {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+@media (width <= 560px) {
+  .portfolio {
+    --control-size: 11px;
+  }
+
+  .controls {
+    padding-bottom: 0;
+  }
+
+  .clock {
+    font-size: 10px;
+    gap: 12px;
+  }
+
+  .footer {
+    bottom: max(20px, env(safe-area-inset-bottom));
+  }
+
+  .modes button {
+    min-height: 44px;
+    padding-inline: 10px;
+  }
+
+  .modes button:first-child {
+    margin-left: -10px;
+  }
+}
+
+@media (height <= 600px) and (orientation: landscape) {
+  .portfolio {
+    --control-size: 11px;
+  }
+
+  .footer {
+    bottom: 4px;
+  }
+}
+
+@media (height <= 480px) {
+  .steps button {
+    height: 24px;
+  }
+}
+
+@media (width <= 760px), (orientation: portrait), (height <= 600px) {
+  .footer {
+    align-items: flex-start;
+  }
+}
+
+@media (height <= 480px) {
+  .controls {
+    padding-bottom: 4px;
+  }
+
+  .clock {
+    font-size: 10px;
+  }
+}

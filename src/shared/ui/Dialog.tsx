@@ -1,0 +1,69 @@
+import { useLayoutEffect, useRef, type ReactNode } from 'react'
+import { useLocation, useNavigate } from 'react-router'
+import styles from './Dialog.module.css'
+
+interface DialogProps {
+  title: string
+  children: ReactNode
+  wide?: boolean
+  paper?: boolean
+}
+
+export function Dialog({ title, children, wide = false, paper = false }: DialogProps) {
+  const ref = useRef<HTMLDialogElement>(null)
+  const { state } = useLocation()
+  const navigate = useNavigate()
+
+  async function dismiss() {
+    const element = ref.current
+    if (!element || element.dataset.closing) return
+    element.dataset.closing = 'true'
+    await Promise.allSettled(element.getAnimations().map((animation) => animation.finished))
+    if (!element.open) return
+
+    if (state?.hasOpener) {
+      void navigate(-1)
+    } else {
+      void navigate({ search: '' }, { replace: true })
+    }
+  }
+
+  useLayoutEffect(() => {
+    const element = ref.current!
+    const opener = document.activeElement
+    element.showModal()
+    return () => {
+      element.close()
+      // History navigation can reset focus after a fragment has been restored.
+      if (opener instanceof HTMLElement) {
+        requestAnimationFrame(() => {
+          if (opener.isConnected && document.activeElement === document.body) {
+            opener.focus({ preventScroll: true })
+          }
+        })
+      }
+    }
+  }, [])
+
+  return (
+    <dialog
+      className={styles.dialog}
+      ref={ref}
+      aria-label={title}
+      data-wide={wide}
+      data-paper={paper}
+      onCancel={(event) => {
+        event.preventDefault()
+        dismiss()
+      }}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) dismiss()
+      }}
+    >
+      <button className={styles.close} type="button" aria-label="Закрыть" onClick={dismiss}>
+        <span aria-hidden="true" />
+      </button>
+      <div className={styles.content}>{children}</div>
+    </dialog>
+  )
+}
