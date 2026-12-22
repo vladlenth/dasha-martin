@@ -2,11 +2,10 @@ import { useEffect, useState } from 'react'
 import styles from './Portfolio.module.css'
 
 const timeZone = 'Europe/Moscow'
-const clock = new Intl.DateTimeFormat('ru-RU', { timeZone, hour: '2-digit', minute: '2-digit' })
 const calendar = new Intl.DateTimeFormat('ru-RU', { timeZone, year: 'numeric' })
 const firstYear = 2027
 
-export function MoscowClock() {
+export function Copyright() {
   const [now, setNow] = useState(() => new Date())
   useEffect(() => {
     let timer: number
@@ -25,9 +24,8 @@ export function MoscowClock() {
 
   const year = Number(calendar.format(now))
   return (
-    <div className={styles.clock}>
+    <div className={styles.copyright}>
       <span>© {year > firstYear ? `${firstYear}–${year}` : year}</span>
-      <time dateTime={now.toISOString()}>{clock.format(now)} МСК</time>
     </div>
   )
 }

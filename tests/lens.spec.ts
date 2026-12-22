@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 
 test('Эффект отключён в режиме уменьшенного движения', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/?portfolio')
   await page.locator('[data-lens]').waitFor({ state: 'attached' })
   await page.mouse.move(400, 320)
   await expect(page.locator('[data-lens]')).toBeHidden()
@@ -23,7 +23,7 @@ for (const fallback of [false, true]) {
         })
       }
       await page.emulateMedia({ reducedMotion: 'no-preference' })
-      await page.goto('/')
+      await page.goto('/?portfolio')
       const lens = page.locator('[data-lens]')
       await lens.waitFor({ state: 'attached' })
       await page.evaluate(async () => {

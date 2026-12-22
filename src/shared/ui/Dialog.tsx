@@ -11,7 +11,7 @@ interface DialogProps {
 
 export function Dialog({ title, children, wide = false, paper = false }: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null)
-  const { state } = useLocation()
+  const { state, search } = useLocation()
   const navigate = useNavigate()
 
   async function dismiss() {
@@ -24,7 +24,13 @@ export function Dialog({ title, children, wide = false, paper = false }: DialogP
     if (state?.hasOpener) {
       void navigate(-1)
     } else {
-      void navigate({ search: '' }, { replace: true })
+      void navigate(
+        {
+          search:
+            state?.portfolio || new URLSearchParams(search).has('project') ? '?portfolio' : '',
+        },
+        { replace: true },
+      )
     }
   }
 

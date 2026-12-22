@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { useSearchParams } from 'react-router'
+import { Landing } from './Landing'
+import { useLocation, useSearchParams } from 'react-router'
 import { Portfolio, ProjectDialog } from '@/widgets/portfolio'
 import { SiteHeader } from '@/widgets/site-header'
 import { ProjectBrief } from '@/features/project-brief'
@@ -21,11 +21,23 @@ function ActiveDialog() {
 }
 
 export function HomePage() {
-  const [edition, setEdition] = useState(0)
+  const [params] = useSearchParams()
+  const { hash, state } = useLocation()
+  const portfolio =
+    params.has('portfolio') ||
+    params.has('project') ||
+    state?.portfolio ||
+    projects.some(({ slug }) => hash === '#' + slug)
   return (
     <div className="relative isolate h-stage">
-      <SiteHeader onHome={() => setEdition((value) => value + 1)} />
-      <Portfolio key={edition} />
+      {portfolio ? (
+        <>
+          <SiteHeader />
+          <Portfolio />
+        </>
+      ) : (
+        <Landing />
+      )}
       <ActiveDialog />
     </div>
   )

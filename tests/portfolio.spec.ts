@@ -8,7 +8,7 @@ test('Колесо переключает целые кадры, инерция 
   page.on('request', (request) => {
     if (request.resourceType() === 'media') requests.push(request.url())
   })
-  await page.goto('/')
+  await page.goto('/?portfolio')
   const title = page.locator('main h2')
   await expect(title).toHaveText(projects[0].title)
   await page.mouse.wheel(0, 120)
@@ -27,7 +27,7 @@ test('Колесо переключает целые кадры, инерция 
 })
 
 test('Категории в слайдере и списке общие, окно проекта сохраняет выбор', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/?portfolio')
   const shows = page.getByRole('button', { name: 'Шоу и события' })
   await shows.click()
   await expect(
@@ -45,8 +45,8 @@ test('Категории в слайдере и списке общие, окн�
   await page.getByRole('button', { name: 'Все проекты' }).click()
   await page.getByRole('button', { name: 'Blue Frequency' }).click()
   await expect(page.locator('main h2')).toHaveText('Blue Frequency')
-  await page.getByRole('button', { name: 'Dasha Martin, в начало' }).click()
-  await expect(page.locator('main h2')).toHaveText('Red Thread')
+  await page.getByRole('link', { name: 'Dasha Martin, в начало' }).click()
+  await expect(page.locator('h1')).toHaveText('DASHA MARTIN')
 })
 
 test('Об авторе, контакты, бриф и прямой адрес проекта', async ({ page, context }) => {
@@ -57,7 +57,6 @@ test('Об авторе, контакты, бриф и прямой адрес �
   await page.getByRole('link', { name: 'Обо мне' }).click()
   await expect(page.locator('dialog details')).toHaveCount(3)
   const directions = page.locator('dialog details')
-  await directions.first().locator('summary').click()
   await expect(directions.first().locator('p')).toBeVisible()
   await directions.last().locator('summary').click()
   await expect(directions.first().locator('p')).toBeHidden()
@@ -82,7 +81,7 @@ test('На телефоне можно листать свайпом и откр
     hasTouch: true,
     isMobile: true,
   })
-  await page.goto('/')
+  await page.goto('/?portfolio')
   await page.locator('main h2').waitFor()
   const touch = await page.context().newCDPSession(page)
   for (const [type, y] of [
@@ -104,7 +103,7 @@ test('На телефоне можно листать свайпом и откр
 })
 
 test('Названия и навигация помещаются на узких и широких экранах', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/?portfolio')
   await page.locator('main h2').waitFor()
   await page.evaluate(() => document.fonts.ready)
   for (const [width, height] of [
@@ -214,7 +213,7 @@ test('Кадры совмещены, титры и подписи одновре
 })
 
 test('Категория из двух фильмов листается по кругу', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/?portfolio')
   await page.getByRole('button', { name: 'Фильмы' }).click()
   await expect(page.locator('main h2')).toHaveText('Forma Noir')
   for (const title of ['Golden Hour', 'Forma Noir']) {
@@ -230,7 +229,7 @@ test('При быстрых переключениях последняя выб
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
-  await page.goto('/')
+  await page.goto('/?portfolio')
   await expect(page.locator('main h2')).toHaveText('Red Thread')
   await page.keyboard.press('ArrowDown')
   await page.keyboard.press('ArrowDown')
@@ -252,6 +251,8 @@ test('При быстрых переключениях последняя выб
     )
     .toEqual([-1, 1])
   await page.getByRole('link', { name: 'Контакты' }).click()
+  await expect(page.locator('footer')).toBeInViewport()
+  await page.getByText('Написать мне').click()
   await expect(page.getByRole('dialog')).toBeVisible()
   await page.keyboard.press('Escape')
   await expect(page.getByRole('dialog')).toHaveCount(0)
@@ -259,10 +260,10 @@ test('При быстрых переключениях последняя выб
 
 test('Новый год наступает по Москве, год запуска сохраняется', async ({ page }) => {
   await page.clock.install({ time: new Date('2027-12-31T20:59:30Z') })
-  await page.goto('/')
-  await expect(page.locator('footer time')).toHaveText('23:59 МСК')
+  await page.goto('/?portfolio')
+  await expect(page.locator('footer time')).toHaveCount(0)
   await expect(page.locator('footer')).toContainText('© 2027')
   await page.clock.fastForward(31000)
-  await expect(page.locator('footer time')).toHaveText('00:00 МСК')
+  await expect(page.locator('footer time')).toHaveCount(0)
   await expect(page.locator('footer')).toContainText('© 2027–2028')
 })

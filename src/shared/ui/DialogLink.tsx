@@ -2,12 +2,19 @@ import { Link, useLocation, useSearchParams, type LinkProps } from 'react-router
 import { RollingText } from './RollingText'
 
 export function DialogLink(props: LinkProps) {
-  const { state } = useLocation()
+  const { state, hash } = useLocation()
   const [params] = useSearchParams()
   const inDialog = params.has('project') || params.has('view')
   const hasOpener = !inDialog || Boolean(state?.hasOpener)
 
-  return <Link aria-haspopup="dialog" state={{ hasOpener }} replace={inDialog} {...props} />
+  const portfolio =
+    params.has('portfolio') ||
+    params.has('project') ||
+    state?.portfolio ||
+    Boolean(hash && hash !== '#contacts')
+  return (
+    <Link aria-haspopup="dialog" state={{ hasOpener, portfolio }} replace={inDialog} {...props} />
+  )
 }
 
 export function ActionLink({ children, ...props }: LinkProps & { children: string }) {

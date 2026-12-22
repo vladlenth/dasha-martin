@@ -8,7 +8,7 @@ import { useProjectTransition } from '../model/useProjectTransition'
 import { ProjectStage } from './ProjectStage'
 import { ProjectFilters, type Filter } from './ProjectFilters'
 import { ProjectList } from './ProjectList'
-import { MoscowClock } from './MoscowClock'
+import { Copyright } from './Copyright'
 import styles from './Portfolio.module.css'
 
 export function Portfolio() {
@@ -103,7 +103,7 @@ export function Portfolio() {
               <RollingText>Список</RollingText>
             </button>
           </div>
-          <MoscowClock />
+          <Copyright />
         </div>
         <ProjectFilters current={filter} onChange={chooseFilter} />
       </footer>

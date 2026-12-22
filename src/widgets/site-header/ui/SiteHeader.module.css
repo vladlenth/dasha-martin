@@ -5,6 +5,7 @@
 }
 
 .header nav {
+  text-transform: uppercase;
   gap: 40px;
   font-size: 14px;
   font-weight: 500;
@@ -54,5 +55,40 @@
     gap: 12px;
     font-size: 10px;
     letter-spacing: 0;
+  }
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  padding: var(--header-inset) var(--gutter) 0;
+  z-index: 10;
+}
+
+.header[data-page='portfolio'] {
+  position: absolute;
+  inset: 0 0 auto;
+}
+
+.header[data-page='about'] {
+  padding-right: max(76px, 5vw);
+}
+
+.header[data-page='about'] img {
+  filter: brightness(0.35);
+}
+
+@media (width <= 760px) {
+  .header:not([data-page='portfolio']) {
+    align-items: flex-start;
+    flex-direction: column;
+    padding-right: var(--gutter);
+  }
+
+  .header:not([data-page='portfolio']) nav {
+    width: 100%;
+    justify-content: space-between;
   }
 }

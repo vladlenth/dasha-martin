@@ -47,7 +47,7 @@
   padding-bottom: 12px;
 }
 
-.clock {
+.copyright {
   font-family: ui-monospace, monospace;
   display: flex;
   align-items: center;
@@ -186,7 +186,7 @@
     padding-bottom: 0;
   }
 
-  .clock {
+  .copyright {
     font-size: 10px;
     gap: 12px;
   }
@@ -232,7 +232,7 @@
     padding-bottom: 4px;
   }
 
-  .clock {
+  .copyright {
     font-size: 10px;
   }
 }

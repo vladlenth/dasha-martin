@@ -76,7 +76,7 @@
 }
 
 .directions p {
-  padding: 0 32px 20px 0;
+  padding: 0 32px 20px 2rem;
   font-size: 16px;
   line-height: 1.5;
   color: #464543;
@@ -116,5 +116,23 @@
 
   .directions p {
     padding-right: 8px;
+  }
+}
+
+.directions small {
+  display: inline-block;
+  width: 2rem;
+  font-size: 12px;
+  color: #666;
+}
+
+@media (width >= 1100px) {
+  .directions summary {
+    font-size: 1.75vw;
+    min-height: 4.8vw;
+  }
+
+  .directions p {
+    font-size: 1.35vw;
   }
 }
