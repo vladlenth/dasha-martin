@@ -11,13 +11,18 @@ export function About() {
       <article className={styles.sheet}>
         <div className={styles.copy}>
           <p className={styles.roles}>Креативный продюсер • Концепт-директор • Режиссёр</p>
-          <h2>Создаю миры, которые превращаются в шоу, события и бренд-опыт.</h2>
+          <h2>
+            Создаю миры, которые
+            <br /> превращаются в шоу,
+            <br /> события и бренд-опыт.
+          </h2>
           <p>
             Концепция, креативное продюсирование и создание шоу — для проектов, которым нужно
             больше, чем просто мероприятие.
           </p>
           {showreelUrl && (
             <video
+              className="max-h-[10dvh]"
               controls
               playsInline
               src={showreelUrl}

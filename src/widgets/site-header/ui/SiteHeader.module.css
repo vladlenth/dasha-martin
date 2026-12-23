@@ -1,94 +1,73 @@
-.signature {
-  width: 256px;
-  height: auto;
-  filter: brightness(0) invert(1);
+.header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4.5vw;
+  height: clamp(54px, 12dvh, 12vw);
+  font-size: clamp(11px, min(1.05vw, 1.8dvh), 21px);
+  font-weight: 500;
+  letter-spacing: 0.025em;
 }
 
 .header nav {
-  text-transform: uppercase;
-  gap: 40px;
-  font-size: 14px;
-  font-weight: 500;
-  letter-spacing: 1px;
+  gap: clamp(16px, 3vw, 64px);
 }
 
 .header a {
   display: flex;
   align-items: center;
-  min-height: 44px;
-  position: relative;
+  min-height: 40px;
 }
 
-@media (width >= 1800px) {
-  .signature {
-    width: 304px;
-  }
-}
-
-@media (width <= 900px), (height <= 480px) {
-  .signature {
-    width: 208px;
-  }
-
-  .header nav {
-    gap: 24px;
-  }
-}
-
-@media (width <= 560px) {
-  .signature {
-    width: 144px;
-  }
-
-  .header nav {
-    gap: 16px;
-    font-size: 11px;
-  }
-}
-
-@media (width < 370px) {
-  .signature {
-    width: 116px;
-  }
-
-  .header nav {
-    gap: 12px;
-    font-size: 10px;
-    letter-spacing: 0;
-  }
-}
-
-.header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  position: relative;
-  padding: var(--header-inset) var(--gutter) 0;
-  z-index: 10;
-}
-
-.header[data-page='portfolio'] {
-  position: absolute;
-  inset: 0 0 auto;
-}
-
-.header[data-page='about'] {
-  padding-right: max(76px, 5vw);
+.signature {
+  width: min(20vw, 38dvh);
+  height: auto;
+  filter: brightness(0) invert(1);
 }
 
 .header[data-page='about'] img {
-  filter: brightness(0.35);
+  filter: brightness(0.34);
 }
 
-@media (width <= 760px) {
-  .header:not([data-page='portfolio']) {
-    align-items: flex-start;
+.header [aria-current] {
+  border-bottom: 1px solid;
+  padding-block: 4px;
+}
+
+@media (width <= 680px) and (orientation: portrait) {
+  .header {
     flex-direction: column;
-    padding-right: var(--gutter);
+    justify-content: center;
+    height: clamp(74px, 11dvh, 104px);
+    align-items: flex-start;
+    font-size: clamp(10px, 2.7vw, 14px);
   }
 
-  .header:not([data-page='portfolio']) nav {
+  .header nav {
     width: 100%;
     justify-content: space-between;
+    gap: 6px;
+  }
+
+  .signature {
+    width: clamp(122px, 36vw, 178px);
+  }
+
+  .header a {
+    min-height: 34px;
+  }
+}
+
+@media (height <= 480px) and (orientation: landscape) {
+  .header {
+    height: 13dvh;
+    font-size: 10px;
+  }
+
+  .header nav {
+    gap: 2vw;
   }
 }

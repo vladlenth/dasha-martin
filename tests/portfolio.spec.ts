@@ -8,7 +8,7 @@ test('Колесо переключает целые кадры, инерция 
   page.on('request', (request) => {
     if (request.resourceType() === 'media') requests.push(request.url())
   })
-  await page.goto('/?portfolio')
+  await page.goto('/#red-thread')
   const title = page.locator('main h2')
   await expect(title).toHaveText(projects[0].title)
   await page.mouse.wheel(0, 120)
@@ -26,25 +26,22 @@ test('Колесо переключает целые кадры, инерция 
   expect(requests).toEqual([])
 })
 
-test('Категории в слайдере и списке общие, окно проекта сохраняет выбор', async ({ page }) => {
+test('Проекты открываются списком и сохраняют категорию при просмотре', async ({ page }) => {
   await page.goto('/?portfolio')
+  await expect(page.getByRole('button', { name: 'Слайдер' })).toHaveCount(0)
   const shows = page.getByRole('button', { name: 'Шоу и события' })
   await shows.click()
-  await expect(
-    page.getByRole('navigation', { name: 'Кадры проектов' }).getByRole('button'),
-  ).toHaveCount(3)
-  await page.getByRole('button', { name: 'Список' }).click()
   const list = page.getByRole('region', { name: 'Список проектов' })
   await expect(list.getByRole('link')).toHaveCount(3)
   await list.getByRole('link', { name: 'After Dark' }).click()
   await expect(page.getByRole('dialog', { name: 'After Dark' })).toBeVisible()
   await page.keyboard.press('Escape')
   await expect(shows).toHaveAttribute('aria-pressed', 'true')
-  await page.getByRole('button', { name: 'Слайдер' }).click()
-  await expect(page.locator('main h2')).toHaveText('After Dark')
   await page.getByRole('button', { name: 'Все проекты' }).click()
-  await page.getByRole('button', { name: 'Blue Frequency' }).click()
-  await expect(page.locator('main h2')).toHaveText('Blue Frequency')
+  await expect(list.getByRole('link')).toHaveCount(5)
+  await list.getByRole('link', { name: 'Blue Frequency' }).click()
+  await expect(page.getByRole('dialog', { name: 'Blue Frequency' })).toBeVisible()
+  await page.keyboard.press('Escape')
   await page.getByRole('link', { name: 'Dasha Martin, в начало' }).click()
   await expect(page.locator('h1')).toHaveText('DASHA MARTIN')
 })
@@ -72,7 +69,7 @@ test('Об авторе, контакты, бриф и прямой адрес �
   await dialog.getByRole('button', { name: 'Скопировать бриф' }).click()
   await expect(dialog.getByRole('status')).toContainText('скопирован')
   await dialog.getByRole('button', { name: 'Закрыть' }).click()
-  await expect(page.locator('main h2')).toHaveText('Forma Noir')
+  await expect(page.getByRole('link', { name: 'Forma Noir' })).toBeVisible()
 })
 
 test('На телефоне можно листать свайпом и открыть фильтры', async ({ browser }) => {
@@ -81,7 +78,7 @@ test('На телефоне можно листать свайпом и откр
     hasTouch: true,
     isMobile: true,
   })
-  await page.goto('/?portfolio')
+  await page.goto('/#red-thread')
   await page.locator('main h2').waitFor()
   const touch = await page.context().newCDPSession(page)
   for (const [type, y] of [
@@ -103,7 +100,7 @@ test('На телефоне можно листать свайпом и откр
 })
 
 test('Названия и навигация помещаются на узких и широких экранах', async ({ page }) => {
-  await page.goto('/?portfolio')
+  await page.goto('/#red-thread')
   await page.locator('main h2').waitFor()
   await page.evaluate(() => document.fonts.ready)
   for (const [width, height] of [
@@ -213,7 +210,7 @@ test('Кадры совмещены, титры и подписи одновре
 })
 
 test('Категория из двух фильмов листается по кругу', async ({ page }) => {
-  await page.goto('/?portfolio')
+  await page.goto('/#red-thread')
   await page.getByRole('button', { name: 'Фильмы' }).click()
   await expect(page.locator('main h2')).toHaveText('Forma Noir')
   for (const title of ['Golden Hour', 'Forma Noir']) {
@@ -229,7 +226,7 @@ test('При быстрых переключениях последняя выб
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
-  await page.goto('/?portfolio')
+  await page.goto('/#red-thread')
   await expect(page.locator('main h2')).toHaveText('Red Thread')
   await page.keyboard.press('ArrowDown')
   await page.keyboard.press('ArrowDown')
@@ -252,7 +249,7 @@ test('При быстрых переключениях последняя выб
     .toEqual([-1, 1])
   await page.getByRole('link', { name: 'Контакты' }).click()
   await expect(page.locator('footer')).toBeInViewport()
-  await page.getByText('Написать мне').click()
+  await page.getByRole('link', { name: 'Написать мне' }).click()
   await expect(page.getByRole('dialog')).toBeVisible()
   await page.keyboard.press('Escape')
   await expect(page.getByRole('dialog')).toHaveCount(0)
@@ -260,7 +257,7 @@ test('При быстрых переключениях последняя выб
 
 test('Новый год наступает по Москве, год запуска сохраняется', async ({ page }) => {
   await page.clock.install({ time: new Date('2027-12-31T20:59:30Z') })
-  await page.goto('/?portfolio')
+  await page.goto('/#red-thread')
   await expect(page.locator('footer time')).toHaveCount(0)
   await expect(page.locator('footer')).toContainText('© 2027')
   await page.clock.fastForward(31000)

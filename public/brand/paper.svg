@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320">
+<filter id="fiber" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency=".34 .19" numOctaves="4" stitchTiles="stitch"/>
+<feDiffuseLighting surfaceScale="2" diffuseConstant="1.25" lighting-color="white"><feDistantLight azimuth="220" elevation="48"/></feDiffuseLighting>
+</filter>
+<rect width="100%" height="100%" filter="url(#fiber)"/>
+</svg>

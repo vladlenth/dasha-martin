@@ -38,6 +38,7 @@ export function Dialog({ title, children, wide = false, paper = false }: DialogP
     const element = ref.current!
     const opener = document.activeElement
     element.showModal()
+    if (paper) element.focus()
     return () => {
       element.close()
       // History navigation can reset focus after a fragment has been restored.
@@ -49,7 +50,7 @@ export function Dialog({ title, children, wide = false, paper = false }: DialogP
         })
       }
     }
-  }, [])
+  }, [paper])
 
   return (
     <dialog
@@ -66,9 +67,11 @@ export function Dialog({ title, children, wide = false, paper = false }: DialogP
         if (event.target === event.currentTarget) dismiss()
       }}
     >
-      <button className={styles.close} type="button" aria-label="Закрыть" onClick={dismiss}>
-        <span aria-hidden="true" />
-      </button>
+      {!paper && (
+        <button className={styles.close} type="button" aria-label="Закрыть" onClick={dismiss}>
+          <span aria-hidden="true" />
+        </button>
+      )}
       <div className={styles.content}>{children}</div>
     </dialog>
   )

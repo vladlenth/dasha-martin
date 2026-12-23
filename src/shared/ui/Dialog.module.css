@@ -36,7 +36,7 @@
 }
 
 @starting-style {
-  .dialog[open] {
+  .dialog[open]:not([data-paper='true']) {
     opacity: 0;
     transform: translateY(16px);
   }
@@ -152,4 +152,21 @@
   font-family: var(--font-display);
   font-weight: 400;
   line-height: 1.12;
+}
+
+.dialog[data-paper='true'] .content {
+  height: 100%;
+  overflow: clip;
+  background: #fdfcfb;
+  isolation: isolate;
+}
+
+.dialog[data-paper='true'] .content::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('/brand/paper.svg');
+  mix-blend-mode: multiply;
+  opacity: 0.075;
+  pointer-events: none;
 }

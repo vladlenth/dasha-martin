@@ -16,10 +16,17 @@ export function SiteHeader({ page = 'portfolio' }: { page?: 'home' | 'about' | '
         />
       </Link>
       <nav className="flex items-center" aria-label="Главное меню">
-        {page !== 'portfolio' && <Link to="?portfolio">Проекты</Link>}
+        <Link to="?">
+          <RollingText>Главная</RollingText>
+        </Link>
+        {page !== 'portfolio' && (
+          <Link to="?portfolio">
+            <RollingText>Проекты</RollingText>
+          </Link>
+        )}
         {page === 'about' ? (
-          <span aria-current="page" className="underline underline-offset-8">
-            Обо мне
+          <span aria-current="page">
+            <RollingText>Обо мне</RollingText>
           </span>
         ) : (
           <DialogLink to={links.about}>

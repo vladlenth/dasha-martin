@@ -2,8 +2,8 @@ import { useCallback, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router'
 import { projects } from '@/entities/project'
 import { links } from '@/shared/config'
-import { DialogLink, RollingText } from '@/shared/ui'
-import { useSlideNavigation } from '../model/useSlideNavigation'
+import { DialogLink } from '@/shared/ui'
+import { useSlideNavigation } from '@/shared/lib/useSlideNavigation'
 import { useProjectTransition } from '../model/useProjectTransition'
 import { ProjectStage } from './ProjectStage'
 import { ProjectFilters, type Filter } from './ProjectFilters'
@@ -13,7 +13,10 @@ import styles from './Portfolio.module.css'
 
 export function Portfolio() {
   const [params] = useSearchParams()
-  const [isList, setList] = useState(false)
+  // Preserve bookmarked full-screen project links. The catalogue always opens as a list.
+  const [isList] = useState(
+    () => !projects.some((work) => window.location.hash === '#' + work.slug),
+  )
   const [filter, setFilter] = useState<Filter>('all')
   const [selection, setSelection] = useState(() => {
     const slug = params.get('project') ?? window.location.hash.slice(1)
@@ -95,14 +98,6 @@ export function Portfolio() {
       )}
       <footer className={styles.footer}>
         <div className={styles.controls}>
-          <div className={styles.modes} role="group" aria-label="Вид портфолио">
-            <button type="button" aria-pressed={!isList} onClick={() => setList(false)}>
-              <RollingText>Слайдер</RollingText>
-            </button>
-            <button type="button" aria-pressed={isList} onClick={() => setList(true)}>
-              <RollingText>Список</RollingText>
-            </button>
-          </div>
           <Copyright />
         </div>
         <ProjectFilters current={filter} onChange={chooseFilter} />

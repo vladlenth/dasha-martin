@@ -1,124 +1,134 @@
-import { slides } from './slides'
+import { useSlideNavigation } from '@/shared/lib/useSlideNavigation'
+import { useCallback, useLayoutEffect, useRef, useState } from 'react'
+import { Link, useLocation, useNavigationType } from 'react-router'
 import { SiteHeader } from '@/widgets/site-header'
-import { useLayoutEffect, useRef, useState } from 'react'
-import { Link, useLocation } from 'react-router'
 import { contacts, links } from '@/shared/config'
-import { DialogLink } from '@/shared/ui'
+import { DialogLink, RollingText } from '@/shared/ui'
+import { slides } from './slides'
 import styles from './Landing.module.css'
 
-function Slider() {
-  const [index, setIndex] = useState(0)
-  const touch = useRef(0)
-  const [name, title, copy, image] = slides[index]!
-  function move(step: number) {
-    setIndex((i) => (i + step + slides.length) % slides.length)
-  }
-  return (
-    <section
-      className={styles.slider}
-      aria-label="Направления"
-      onTouchStart={(e) => {
-        touch.current = e.touches[0]!.clientX
-      }}
-      onTouchEnd={(e) => {
-        const delta = touch.current - e.changedTouches[0]!.clientX
-        if (Math.abs(delta) > 60) move(Math.sign(delta))
-      }}
-    >
-      <img key={image} src={'./media/' + image + '.webp'} alt="" />
-      <div className={styles.panel}>
-        <div className="flex items-center justify-between">
-          <span className={styles.label}>0{index + 1} / 03</span>
-          <div className="flex gap-2">
-            <button aria-label="Предыдущее направление" onClick={() => move(-1)}>
-              ←
-            </button>
-            <button aria-label="Следующее направление" onClick={() => move(1)}>
-              →
-            </button>
-          </div>
-        </div>
-        <div aria-live="polite" aria-atomic="true">
-          <p className={styles.label}>{name}</p>
-          <h2>{title}</h2>
-          <p>{copy}</p>
-        </div>
-        <Link className={styles.action} to="?portfolio">
-          Смотреть портфолио ↗
-        </Link>
-      </div>
-    </section>
-  )
-}
+const frames = [
+  [
+    'DASHA MARTIN',
+    'Создаю миры, которые превращаются в шоу, события и бренд-опыт.',
+    'Концепция, креативное продюсирование и создание шоу — для проектов, которым нужно больше, чем просто мероприятие.',
+    'red-thread',
+  ],
+  ...slides,
+  [
+    '03 / КАК НАЧАТЬ',
+    'Есть задача? Давайте найдём для неё решение.',
+    'Можно прийти с готовым брифом, общей идеей или пока только с желанием сделать что-то действительно необычное.',
+    'frequency',
+  ],
+] as const
+const paths = ['?', '?slide=1', '?slide=2', '?slide=3', '?#contacts']
 
 export function Landing() {
-  const { hash, key } = useLocation()
-  const footer = useRef<HTMLElement>(null)
+  const stage = useRef<HTMLDivElement>(null)
+  const [active, setActive] = useState(0)
+  const { key, hash, search } = useLocation()
+  const navigation = useNavigationType()
+  const step = useCallback((direction: number) => {
+    const el = stage.current
+    if (!el) return
+    const index = Math.round(el.scrollTop / el.clientHeight)
+    el.children[index + direction]?.scrollIntoView({ behavior: 'auto' })
+  }, [])
+  useSlideNavigation(!new URLSearchParams(search).has('view'), step, true)
+  const previous = useRef('')
   useLayoutEffect(() => {
-    if (hash === '#contacts') footer.current?.focus()
-  }, [hash, key])
+    const params = new URLSearchParams(search)
+    const returning = navigation === 'POP' && previous.current.includes('view=')
+    previous.current = search
+    if (params.has('view') || returning) return
+    const index = hash === '#contacts' ? 4 : Math.max(0, paths.indexOf(search))
+    stage.current?.children[index]?.scrollIntoView({
+      behavior: navigation === 'POP' ? 'instant' : 'auto',
+    })
+  }, [key, hash, search, navigation])
   return (
     <main className={styles.page}>
-      <section className={styles.hero}>
-        <SiteHeader page="home" />
-        <div>
-          <h1>DASHA MARTIN</h1>
-          <p>креативный продюсер, концепт-директор, режиссер</p>
-        </div>
-        <div>
-          <h2>Создаю миры, которые превращаются в шоу, события и бренд-опыт.</h2>
-          <p>
-            Концепция, креативное продюсирование и создание шоу — для проектов, которым нужно
-            больше, чем просто мероприятие.
-          </p>
-          <Link className={styles.action} to="#contacts">
-            Обсудить проект ↓
-          </Link>
-        </div>
-      </section>
-      <Slider />
-      <footer id="contacts" ref={footer} tabIndex={-1} className={styles.footer}>
-        <div>
-          <p className={styles.label}>03 / КАК НАЧАТЬ</p>
-          <h2>Есть задача? Давайте найдём для неё решение.</h2>
-          <p>
-            Можно прийти с готовым брифом, общей идеей или пока только с желанием сделать что-то
-            действительно необычное.
-          </p>
-          <DialogLink className={styles.action} to={links.brief}>
-            Написать мне ↗
-          </DialogLink>
-        </div>
-        <div className="flex flex-wrap items-end justify-between gap-6 border-t border-current/30 pt-6 text-base">
+      <SiteHeader page="home" />
+      <div className={styles.scenery}>
+        {frames.map(([, , , image], i) => (
+          <img
+            key={image}
+            className={styles.photo}
+            src={'./media/' + image + '.webp'}
+            alt=""
+            data-active={active === i}
+          />
+        ))}
+      </div>
+      <div
+        ref={stage}
+        className={styles.stage}
+        onScroll={(event) => {
+          const el = event.currentTarget
+          setActive(Math.round(el.scrollTop / el.clientHeight))
+        }}
+      >
+        {frames.map(([name, title, copy], i) => (
+          <section key={name} className={styles.frame} data-active={i === active}>
+            {i === 0 ? (
+              <>
+                <h1>{name}</h1>
+                <p>креативный продюсер, концепт-директор, режиссер</p>
+              </>
+            ) : (
+              <p className={styles.caption}>{name}</p>
+            )}
+            <h2>{title}</h2>
+            <p>{copy}</p>
+            {i === 0 ? (
+              <Link className={styles.action} to="?#contacts">
+                <RollingText>Обсудить проект</RollingText>
+              </Link>
+            ) : i === 4 ? (
+              <DialogLink className={styles.action} to={links.brief}>
+                <RollingText>Написать мне</RollingText>
+              </DialogLink>
+            ) : (
+              <Link className={styles.action} to="?portfolio">
+                <RollingText>Смотреть портфолио</RollingText>
+              </Link>
+            )}
+          </section>
+        ))}
+      </div>
+      {active === 4 ? (
+        <footer className={styles.bar}>
           <div>
-            <strong>DASHA MARTIN</strong>
+            DASHA MARTIN
             <br />
             Creative Producer · Concept Director
           </div>
           <nav>
-            Контакты
+            Контакты{' '}
             {contacts.telegram && (
-              <>
-                {' '}
-                ·{' '}
-                <a href={'https://t.me/' + contacts.telegram} target="_blank" rel="noreferrer">
-                  Telegram
-                </a>
-              </>
-            )}
-            {' · '}
+              <a href={'https://t.me/' + contacts.telegram} target="_blank" rel="noreferrer">
+                Telegram
+              </a>
+            )}{' '}
             {contacts.email ? (
               <a href={'mailto:' + contacts.email}>Email</a>
             ) : (
-              <span className="opacity-60" aria-disabled="true">
-                Email
-              </span>
-            )}
-            {' · '}
+              <span className="opacity-60">Email</span>
+            )}{' '}
             <DialogLink to={links.about}>обо мне</DialogLink>
           </nav>
-        </div>
-      </footer>
+        </footer>
+      ) : (
+        <nav className={styles.bar} aria-label="Направления">
+          {slides.map(([name, title], index) => (
+            <Link key={name} to={paths[index + 1]!} aria-current={active === index + 1}>
+              <small>0{index + 1}</small>
+              {title}
+            </Link>
+          ))}
+        </nav>
+      )}
     </main>
   )
 }

@@ -3,7 +3,11 @@ import { useEffect, useRef, type TouchEvent } from 'react'
 type Direction = -1 | 1
 type SwipeStart = { x: number; y: number }
 
-export function useSlideNavigation(active: boolean, step: (direction: Direction) => void) {
+export function useSlideNavigation(
+  active: boolean,
+  step: (direction: Direction) => void,
+  interceptWheel = false,
+) {
   const swipe = useRef<SwipeStart | null>(null)
 
   useEffect(() => {
@@ -14,6 +18,7 @@ export function useSlideNavigation(active: boolean, step: (direction: Direction)
 
     function wheel(event: WheelEvent) {
       if (event.ctrlKey || event.metaKey || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return
+      if (interceptWheel && event.cancelable) event.preventDefault()
       const now = performance.now()
       // Keep the inertial tail of a trackpad swipe on the same project.
       if (now - lastInput > 160 || distance * event.deltaY < 0) {
@@ -41,13 +46,13 @@ export function useSlideNavigation(active: boolean, step: (direction: Direction)
       }
     }
 
-    window.addEventListener('wheel', wheel, { passive: true })
+    window.addEventListener('wheel', wheel, { passive: !interceptWheel })
     window.addEventListener('keydown', keyDown)
     return () => {
       window.removeEventListener('wheel', wheel)
       window.removeEventListener('keydown', keyDown)
     }
-  }, [active, step])
+  }, [active, step, interceptWheel])
 
   function onTouchStart(event: TouchEvent) {
     const point = event.touches[0]
