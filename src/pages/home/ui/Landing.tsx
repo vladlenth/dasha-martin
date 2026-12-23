@@ -1,3 +1,4 @@
+import { Idea, actions } from './Idea'
 import { useSlideNavigation } from '@/shared/lib/useSlideNavigation'
 import { useCallback, useLayoutEffect, useRef, useState } from 'react'
 import { Link, useLocation, useNavigationType } from 'react-router'
@@ -25,6 +26,7 @@ const frames = [
 const paths = ['?', '?slide=1', '?slide=2', '?slide=3', '?#contacts']
 
 export function Landing() {
+  const [idea, setIdea] = useState<number | null>(null)
   const stage = useRef<HTMLDivElement>(null)
   const [active, setActive] = useState(0)
   const { key, hash, search } = useLocation()
@@ -35,7 +37,7 @@ export function Landing() {
     const index = Math.round(el.scrollTop / el.clientHeight)
     el.children[index + direction]?.scrollIntoView({ behavior: 'auto' })
   }, [])
-  useSlideNavigation(!new URLSearchParams(search).has('view'), step, true)
+  useSlideNavigation(idea === null && !new URLSearchParams(search).has('view'), step, true)
   const previous = useRef('')
   useLayoutEffect(() => {
     const params = new URLSearchParams(search)
@@ -90,9 +92,9 @@ export function Landing() {
                 <RollingText>Написать мне</RollingText>
               </DialogLink>
             ) : (
-              <Link className={styles.action} to="?portfolio">
-                <RollingText>Смотреть портфолио</RollingText>
-              </Link>
+              <button className={styles.action} onClick={() => setIdea(i - 1)}>
+                <RollingText>{actions[i - 1]!.label}</RollingText>
+              </button>
             )}
           </section>
         ))}
@@ -105,18 +107,18 @@ export function Landing() {
             Creative Producer · Concept Director
           </div>
           <nav>
-            Контакты{' '}
-            {contacts.telegram && (
-              <a href={'https://t.me/' + contacts.telegram} target="_blank" rel="noreferrer">
-                Telegram
-              </a>
-            )}{' '}
-            {contacts.email ? (
-              <a href={'mailto:' + contacts.email}>Email</a>
-            ) : (
-              <span className="opacity-60">Email</span>
-            )}{' '}
-            <DialogLink to={links.about}>обо мне</DialogLink>
+            <Link to="?contacts">
+              <RollingText>Контакты</RollingText>
+            </Link>
+            <a href={'https://t.me/' + contacts.telegram} target="_blank" rel="noreferrer">
+              <RollingText>Telegram</RollingText>
+            </a>
+            <a href={'mailto:' + contacts.email}>
+              <RollingText>Email</RollingText>
+            </a>
+            <DialogLink to={links.about}>
+              <RollingText>Обо мне</RollingText>
+            </DialogLink>
           </nav>
         </footer>
       ) : (
@@ -129,6 +131,7 @@ export function Landing() {
           ))}
         </nav>
       )}
+      {idea !== null && <Idea index={idea} close={() => setIdea(null)} />}
     </main>
   )
 }

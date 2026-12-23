@@ -1,0 +1,78 @@
+.page {
+  height: var(--screen-height);
+  background: #fafafa url('/brand/paper.svg');
+  background-blend-mode: screen;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #101010;
+  padding-top: 5dvh;
+}
+
+.sheet {
+  width: min(88vw, 60dvh);
+  background: #efefef;
+  border: 1px solid #ddd;
+  padding: 6dvh min(5vw, 6dvh);
+  box-shadow: 0 12px 40px #0000000a;
+  font-size: clamp(12px, 1.65dvh, 20px);
+}
+
+.sheet h1 {
+  font-size: min(10vw, 6dvh);
+  letter-spacing: -0.05em;
+  margin-bottom: 4dvh;
+  text-align: center;
+}
+
+.sheet > a,
+.sheet > span {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6dvh;
+  border-top: 1px solid #aaa;
+  padding-block: 2dvh;
+  text-transform: uppercase;
+}
+
+.sheet strong {
+  font-size: min(5vw, 2.7dvh);
+  text-transform: none;
+  font-weight: 550;
+}
+
+.sheet > a:last-child {
+  margin-top: 3dvh;
+  align-items: center;
+  border: 0;
+  border-radius: 100px;
+  background: #232323;
+  color: white;
+  transition: background 0.3s;
+}
+
+.sheet > a:last-child:hover {
+  background: black;
+}
+
+@media (height<500px) {
+  .sheet {
+    width: 75vw;
+    padding: 3dvh 5vw;
+    margin-top: 8dvh;
+  }
+
+  .sheet > a {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .sheet strong {
+    font-size: 13px;
+  }
+
+  .sheet > a:last-child {
+    justify-content: center;
+  }
+}

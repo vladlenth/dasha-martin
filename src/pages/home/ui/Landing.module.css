@@ -15,6 +15,7 @@
 
 .photo,
 .page::before {
+  transition: background-color 0.45s;
   position: absolute;
   inset: 0;
   width: 100%;
@@ -24,6 +25,7 @@
 }
 
 .photo {
+  object-position: 56% center;
   opacity: 0;
   transform: scale(1.055);
   transition:
@@ -38,6 +40,7 @@
 }
 
 .page::before {
+  transition: background-color 0.45s;
   content: '';
   z-index: -1;
   background:
@@ -102,6 +105,9 @@
 }
 
 .action {
+  transition:
+    background-color 0.35s,
+    color 0.35s;
   display: inline-flex;
   align-items: center;
   background: var(--paper);
@@ -226,4 +232,13 @@ footer.bar {
   .bar {
     font-size: 12px;
   }
+}
+
+.action:is(:hover, :focus-visible) {
+  background: #171615;
+  color: white;
+}
+
+.page:has(.action:hover)::before {
+  background-color: #0004;
 }

@@ -1,3 +1,4 @@
+import { ContactPage } from './ContactPage'
 import { Landing } from './Landing'
 import { useLocation, useSearchParams } from 'react-router'
 import { Portfolio, ProjectDialog } from '@/widgets/portfolio'
@@ -30,7 +31,9 @@ export function HomePage() {
     projects.some(({ slug }) => hash === '#' + slug)
   return (
     <div className="relative isolate h-stage">
-      {portfolio ? (
+      {params.has('contacts') ? (
+        <ContactPage />
+      ) : portfolio ? (
         <>
           <SiteHeader />
           <Portfolio />

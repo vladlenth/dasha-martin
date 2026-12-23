@@ -28,13 +28,12 @@
   filter: brightness(0) invert(1);
 }
 
-.header[data-page='about'] img {
+.header:is([data-page='about'], [data-page='contacts']) img {
   filter: brightness(0.34);
 }
 
 .header [aria-current] {
-  border-bottom: 1px solid;
-  padding-block: 4px;
+  position: relative;
 }
 
 @media (width <= 680px) and (orientation: portrait) {
@@ -70,4 +69,12 @@
   .header nav {
     gap: 2vw;
   }
+}
+
+.header [aria-current]::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 12%;
+  height: 1px;
+  background: currentcolor;
 }

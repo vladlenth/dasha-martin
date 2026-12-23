@@ -7,9 +7,10 @@ interface DialogProps {
   children: ReactNode
   wide?: boolean
   paper?: boolean
+  onDismiss?: () => void
 }
 
-export function Dialog({ title, children, wide = false, paper = false }: DialogProps) {
+export function Dialog({ title, children, onDismiss, wide = false, paper = false }: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null)
   const { state, search } = useLocation()
   const navigate = useNavigate()
@@ -20,6 +21,7 @@ export function Dialog({ title, children, wide = false, paper = false }: DialogP
     element.dataset.closing = 'true'
     await Promise.allSettled(element.getAnimations().map((animation) => animation.finished))
     if (!element.open) return
+    if (onDismiss) return onDismiss()
 
     if (state?.hasOpener) {
       void navigate(-1)

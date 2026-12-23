@@ -248,7 +248,7 @@ test('При быстрых переключениях последняя выб
     )
     .toEqual([-1, 1])
   await page.getByRole('link', { name: 'Контакты' }).click()
-  await expect(page.locator('footer')).toBeInViewport()
+  await expect(page.getByRole('heading', { name: 'Контакты' })).toBeVisible()
   await page.getByRole('link', { name: 'Написать мне' }).click()
   await expect(page.getByRole('dialog')).toBeVisible()
   await page.keyboard.press('Escape')
