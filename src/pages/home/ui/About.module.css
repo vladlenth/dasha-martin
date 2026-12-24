@@ -23,123 +23,109 @@
 
 .copy {
   position: absolute;
-  inset: 16% auto 5% 4.5%;
-  width: min(46.4vw, 86dvh);
+  inset: 15% 49% 5% 4.5%;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  font-size: min(1.55vw, 2.45dvh);
-  line-height: 1.28;
-  letter-spacing: -0.03em;
-  color: #505050;
+  gap: 2dvh;
+  font-size: clamp(14px, min(1.38vw, 2.25dvh), 30px);
+  line-height: 1.32;
 }
 
 .sheet .copy h2 {
-  font-size: min(4.53vw, 6.65dvh);
-  line-height: 1.05;
-  letter-spacing: -0.055em;
-  color: #181716;
-  text-wrap: nowrap;
-  margin-left: -0.04em;
+  font-size: min(5.5vw, 8dvh);
+  letter-spacing: -0.05em;
 }
 
-.roles {
-  font-size: min(1vw, 1.65dvh);
-  word-spacing: 0.16em;
-  letter-spacing: 0.035em;
-  text-transform: uppercase;
-  font-weight: 500;
+.copy nav {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid #bbb;
+  font-size: 0.88em;
+}
+
+.copy button {
+  padding-block: 1.1dvh;
+  color: #555;
+  border-bottom: 1px solid transparent;
+  transition:
+    color 0.25s,
+    border-color 0.25s;
+}
+
+.copy button:is(:hover, [aria-pressed='true']) {
+  color: black;
+  border-color: black;
+}
+
+.copy section {
+  flex: 1;
+  overflow: auto;
+  animation: appear 0.32s ease;
+}
+
+.copy p {
+  margin-bottom: 1.45dvh;
+}
+
+.copy p strong {
+  display: block;
+  font-size: 0.88em;
 }
 
 .copy > a {
   min-height: 0;
-  height: 6dvh;
-  font-size: clamp(11px, 1.6dvh, 22px);
+  height: clamp(36px, 6dvh, 72px);
+  flex: none;
 }
 
-@media (aspect-ratio > 2/1) {
-  .sheet img {
-    right: 7vw;
-    width: 74dvh;
-  }
-
-  .copy {
-    left: 8vw;
+@keyframes appear {
+  from {
+    opacity: 0;
   }
 }
 
 @media (orientation: portrait) {
   .sheet img {
-    width: 52vw;
-    top: auto;
-    bottom: 0;
-    right: -4vw;
+    top: 12%;
+    width: 32vw;
+    max-height: 22dvh;
+    mask-image: linear-gradient(black 55%, transparent);
   }
 
   .copy {
-    width: 56vw;
-    inset: 14% auto 9% 4.5%;
-    font-size: 2.1vw;
+    inset: max(86px, 14%) 5% 3%;
+    font-size: clamp(13px, 1.95dvh, 23px);
+  }
+
+  .copy header {
+    width: 63%;
+    min-height: 18dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
   }
 
   .sheet .copy h2 {
-    font-size: 5.4vw;
+    font-size: 7vw;
   }
 
-  .roles {
-    font-size: 1.4vw;
+  .copy nav {
+    font-size: min(3.35vw, 1em);
   }
 }
 
-@media (width <= 680px) and (orientation: portrait) {
+@media (height<=540px) and (orientation: landscape) {
+  .copy {
+    inset: 14% 33% 2% 4.5%;
+    font-size: clamp(11px, 3dvh, 14px);
+    gap: 1dvh;
+  }
+
   .sheet img {
-    top: max(76px, 11dvh);
-    right: 0;
-    width: 44vw;
-    bottom: auto;
-    mask-image: linear-gradient(black 55%, transparent 98%);
+    width: 32vw;
   }
 
-  .copy {
-    inset: max(83px, 13dvh) 4.5vw 3dvh;
-    width: auto;
-    font-size: clamp(12px, min(3.65vw, 1.95dvh), 18px);
-    z-index: 1;
-  }
-
-  .roles {
-    font-size: clamp(9px, 2.4vw, 13px);
-    width: 52%;
-    text-wrap: balance;
-  }
-
-  .sheet .copy h2 {
-    font-size: 5.4vw;
-  }
-
-  .copy > p:nth-child(3) {
-    width: 60%;
-  }
-
-  .copy > a {
-    min-height: 38px;
-  }
-}
-
-@media (height <= 480px) and (orientation: landscape) {
-  .copy {
-    width: 52vw;
-    font-size: clamp(10px, 2.85dvh, 13px);
-    top: 14%;
-    bottom: 3%;
-  }
-
-  .roles {
-    font-size: 9px;
-  }
-
-  .copy > a {
-    height: 8dvh;
-    font-size: 10px;
+  .copy p {
+    margin-bottom: 0.75dvh;
   }
 }
