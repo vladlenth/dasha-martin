@@ -22,13 +22,28 @@
   min-height: 40px;
 }
 
+.brands {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.8vw, 36px);
+}
+
+.directors {
+  width: min(6vw, 9dvh);
+  height: auto;
+}
+
+.header:is([data-page='home'], [data-page='portfolio']) .directors {
+  filter: brightness(2) invert(1) hue-rotate(180deg) saturate(3);
+}
+
 .signature {
   width: min(20vw, 38dvh);
   height: auto;
   filter: brightness(0) invert(1);
 }
 
-.header:is([data-page='about'], [data-page='contacts']) img {
+.header:is([data-page='about'], [data-page='contacts']) .signature {
   filter: brightness(0.34);
 }
 
@@ -49,6 +64,10 @@
     width: 100%;
     justify-content: space-between;
     gap: 6px;
+  }
+
+  .directors {
+    width: clamp(40px, 11vw, 58px);
   }
 
   .signature {

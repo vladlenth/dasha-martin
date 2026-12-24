@@ -10,15 +10,24 @@ export function SiteHeader({
 }) {
   return (
     <header className={styles.header} data-page={page}>
-      <Link to="?" aria-label="Dasha Martin, в начало">
+      <div className={styles.brands}>
+        <Link to="?" aria-label="Dasha Martin, в начало">
+          <img
+            className={styles.signature}
+            src="./brand/signature.svg"
+            width="376"
+            height="111"
+            alt="Dasha Martin"
+          />
+        </Link>
         <img
-          className={styles.signature}
-          src="./brand/signature.svg"
-          width="376"
-          height="111"
-          alt="Dasha Martin"
+          className={styles.directors}
+          src="./brand/oni-directors.png"
+          width="1375"
+          height="1144"
+          alt="O.N.I. directors"
         />
-      </Link>
+      </div>
       <nav className="flex items-center" aria-label="Главное меню">
         <Link to="?" aria-current={page === 'home' ? 'page' : undefined}>
           <RollingText>Главная</RollingText>

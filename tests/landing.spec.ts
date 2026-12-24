@@ -60,18 +60,23 @@ test('Единая шапка и высота экрана', async ({ page }) =>
     const measure = async (view: string) => {
       const header = page.locator('header[data-page="' + view + '"]')
       await expect(header).toBeVisible()
+      const directors = header.getByAltText('O.N.I. directors')
+      await expect(directors).toBeInViewport({ ratio: 1 })
+      await directors.evaluate((img: HTMLImageElement) => img.decode())
       await page.evaluate(() => document.fonts.ready)
       return header.evaluate((el) => {
-        const { x, y, width, height } = el.querySelector('img')!.getBoundingClientRect()
+        const signature = el.querySelector('img[alt="Dasha Martin"]')!.getBoundingClientRect()
+        const mark = el.querySelector('img[alt="O.N.I. directors"]')!.getBoundingClientRect()
         const fonts = Array.from(el.querySelectorAll('nav [data-letter]'), (letter) => {
           const s = getComputedStyle(letter)
           return [s.fontFamily, s.fontSize, s.fontWeight, s.lineHeight, s.letterSpacing].join('/')
         })
-        return { x, y, width, height, fonts: [...new Set(fonts)] }
+        return { signature: signature.toJSON(), mark: mark.toJSON(), fonts: [...new Set(fonts)] }
       })
     }
     await page.goto('/')
     const home = await measure('home')
+    expect(home.mark.left).toBeGreaterThan(home.signature.right)
     expect(home.fonts).toHaveLength(1)
     expect(
       await page.locator('main section').evaluateAll((nodes) => nodes.map((el) => el.clientHeight)),
@@ -89,5 +94,7 @@ test('Единая шапка и высота экрана', async ({ page }) =>
     )
     await about.getByRole('link', { name: 'Главная' }).click()
     await expect(page.locator('main section').first()).toBeInViewport({ ratio: 0.999 })
+    await page.locator('header').getByRole('link', { name: 'Контакты' }).click()
+    expect(await measure('contacts')).toEqual(home)
   }
 })
